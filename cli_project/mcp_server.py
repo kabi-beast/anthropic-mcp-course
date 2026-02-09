@@ -49,8 +49,36 @@ def edit_doc_contents(doc_name: str = Field(description="The name of the documen
         return f"Document '{doc_name}' updated successfully."
     else:
         return "Document not found."
-# TODO: Write a resource to return all doc id's
+
+@mcp.resource(
+    "docs://documents",
+    mime_type="application/json"
+)
+def list_docs() -> list[str]:
+    """
+    List all document names.
+
+    Returns:
+        list[str]: A list of document names.
+    """
+    return list(docs.keys())
 # TODO: Write a resource to return the contents of a particular doc
+@mcp.resource(
+    "docs://documents/{doc_name}",
+    mime_type="text/plain"
+)
+def get_doc_contents(doc_name: str) -> str:
+    """
+    Get the contents of a particular document.
+
+    Args:
+        doc_name (str): The name of the document to retrieve.
+
+    Returns:
+        str: The contents of the document or a not found message.
+    """
+    return docs.get(doc_name, "Document not found.")
+
 # TODO: Write a prompt to rewrite a doc in markdown format
 # TODO: Write a prompt to summarize a doc
 
